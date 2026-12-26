@@ -19,6 +19,17 @@
 @import "./styles/dashboard-theme.css";
 @import "./styles/native-app.css";
 
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/italengins/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-industrial: "Barlow Condensed", Impact, sans-serif;
+}
+
 @keyframes ai-glow {
   0%,
   100% {

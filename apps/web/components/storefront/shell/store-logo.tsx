@@ -32,7 +32,18 @@ export const StoreLogo = ({
       className,
     )}
   >
-    {logoUrl ? (
+    {!logoUrl && storeName === "ITALENGINS" ? (
+      <span className="flex items-center gap-s font-industrial text-3xl font-bold tracking-tight">
+        <span aria-hidden className="flex h-7 items-center gap-1 -skew-x-[16deg]">
+          <span className="h-full w-2 bg-primary" />
+          <span className="h-full w-2 bg-primary" />
+          <span className="h-full w-2 bg-primary" />
+        </span>
+        <span>
+          ITAL<span className="text-[color:var(--primary)]">ENGINS</span>
+        </span>
+      </span>
+    ) : logoUrl ? (
       <img src={logoUrl} alt={storeName} className="h-8 w-auto max-w-32 object-contain md:h-9" />
     ) : (
       <span className="truncate text-body-l font-heavy">{storeName}</span>

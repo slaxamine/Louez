@@ -44,9 +44,11 @@ export default getRequestConfig(async () => {
 
   const locale = isLocale(preference)
     ? preference
-    : (preferredLocaleFromAcceptLanguage(headerStore.get("Accept-Language")) ??
-      (await getStoreDefaultLocale(headerStore)) ??
-      defaultLocale);
+    : headerStore.get("x-store-slug") === "italengins"
+      ? "fr"
+      : (preferredLocaleFromAcceptLanguage(headerStore.get("Accept-Language")) ??
+        (await getStoreDefaultLocale(headerStore)) ??
+        defaultLocale);
 
   return {
     locale,

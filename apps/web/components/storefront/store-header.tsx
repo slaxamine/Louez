@@ -81,6 +81,8 @@ export const StoreHeader = ({
       className={cn(
         "sticky top-0 z-40 edge-b-s bg-background transition-colors duration-200",
         scrolled ? "border-border" : "border-transparent",
+        storeName === "ITALENGINS" &&
+          "bg-zinc-950 text-white [--foreground:white] [--muted:var(--color-zinc-800)] [--border:var(--color-zinc-700)]",
       )}
     >
       <div className="mx-auto max-w-7xl px-xl sm:px-xxl lg:px-[calc(var(--space-xxl)*4/3)]">
@@ -133,7 +135,10 @@ export const StoreHeader = ({
                   <div className="min-h-0 overflow-hidden md:overflow-visible">
                     <div className="pt-m md:pt-zero">
                       {searchControl ?? (
-                        <HeaderSearchCapsule rules={periodRules} className="w-full" />
+                        <HeaderSearchCapsule
+                          rules={periodRules}
+                          className="w-full text-zinc-900 [--foreground:var(--color-zinc-900)] [--muted:var(--color-zinc-100)]"
+                        />
                       )}
                     </div>
                   </div>
